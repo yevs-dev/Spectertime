@@ -1,0 +1,224 @@
+/* Spectertime V3: the Insights page and the article pages.
+   Loaded after each page's own inline styles and after v3.css (colours, menu, footer). */
+
+/* Reading colours: body text a little brighter than the site's quiet grey, for long reading */
+html.v3 { --read: #c4c4ca; --rule: rgba(255, 255, 255, 0.12); --table-alt: rgba(255, 255, 255, 0.035); --thumb: rgba(255, 255, 255, 0.15); --thumb-shadow: none; }
+html.v3[data-look="light"] { --read: #424245; --rule: #d2d2d7; --table-alt: rgba(0, 0, 0, 0.025); --thumb: #ffffff; --thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
+
+html.v3 { background: var(--bg); font-family: var(--font); }
+html.v3 body { font-size: 17px; }
+html.v3 .page-header, html.v3 .article-wrap { position: relative; z-index: 1; }
+
+/* ---------- Menu (these pages use their own small-screen button) ---------- */
+html.v3 .mobile-menu-btn { margin-right: 12px; }
+html.v3 .mobile-menu-btn span { background: var(--text); }
+html.v3 .mobile-menu { -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 1000px) {
+  html.v3 .nav-links, html.v3 .nav-cta { display: none; }
+  html.v3 .mobile-menu-btn { display: flex; }
+}
+
+/* ---------- INSIGHTS: heading over the field ---------- */
+html.v3 .page-header { background: transparent; border-bottom: 0; padding: 190px 32px 64px; }
+html.v3 .page-header::before {
+  content: ""; position: absolute; inset: 0 0 -120px 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(var(--scrim), 0.9) 0%, rgba(var(--scrim), 0.62) 38%, rgba(var(--scrim), 0) 70%);
+}
+html.v3 .page-header .container, html.v3 .insights-section .container { max-width: 1240px; }
+html.v3 .page-eyebrow { color: var(--text-faint); font-size: 12px; letter-spacing: 0.1em; margin-bottom: 22px; }
+html.v3 .page-title {
+  font-size: clamp(40px, 6vw, 92px); line-height: 1; letter-spacing: -0.045em; font-weight: 600;
+  color: var(--text); margin-bottom: 26px; text-wrap: balance;
+}
+html.v3 .page-subtitle { color: var(--text-muted); white-space: normal; max-width: 36em; font-size: 18px; }
+/* one line where there is room for it, as on the first design */
+@media (min-width: 1280px) { html.v3 .page-subtitle { white-space: nowrap; max-width: none; } }
+
+/* ---------- INSIGHTS: the articles ---------- */
+html.v3 section.insights-section { padding: 24px 32px 150px; background: transparent; }
+html.v3 .insights-grid { gap: 16px; }
+html.v3 .insight-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 28px; box-shadow: none;
+  transition: border-color 0.3s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 1001px) and (hover: hover) {
+  html.v3 .insight-card { -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+  html.v3 .insight-card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: none; }
+}
+@media (hover: none) { html.v3 .insight-card:hover { transform: none; box-shadow: none; } }
+html.v3 .insight-card:active { transform: scale(0.99); }
+
+/* the light panel on top, the same one the case studies use */
+html.v3 .insight-card-header { position: relative; background: var(--stat-bg); min-height: 176px; padding: 24px 28px 24px; }
+html.v3 .insight-card-header::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(120% 120% at 100% 0%, transparent 0%, var(--stat-bg) 62%),
+    radial-gradient(circle, var(--stat-dot) 1.1px, transparent 1.6px);
+  background-size: auto, 13px 13px; background-position: 0 0, right 10px top 10px;
+}
+html.v3 .insight-card-header > * { position: relative; }
+html.v3 .insight-tag { color: var(--stat-ink-2); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; }
+html.v3 .insight-header-title { color: var(--stat-ink); font-size: 22px; line-height: 1.2; letter-spacing: -0.025em; max-width: 18em; }
+html.v3 .insight-card--featured .insight-card-header { padding: 28px 32px 28px; }
+/* every light panel in a row ends on the same line */
+@media (min-width: 901px) { html.v3 .insight-card-header { min-height: 232px; } }
+html.v3 .insight-card--featured .insight-header-title { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -0.03em; max-width: 17em; }
+
+html.v3 .insight-card-body { padding: 24px 28px 26px; }
+html.v3 .insight-card--featured .insight-card-body { padding: 26px 32px 28px; }
+html.v3 .insight-desc { color: var(--text-muted); font-size: 14.5px; }
+html.v3 .insight-card--featured .insight-desc { font-size: 16px; max-width: 44em; }
+html.v3 .insight-meta { border-top-color: var(--line); color: var(--text-faint); margin-top: 22px; padding-top: 18px; }
+
+/* Shown at once if the motion script never starts; hidden only while it is about to animate them */
+html.v3 :is(.page-eyebrow, .page-title, .page-subtitle, .insight-card) { opacity: 1; transform: none; }
+html.v3i-anim :is(.page-eyebrow, .page-subtitle, .insight-card) { opacity: 0; }
+html.v3i-anim .page-title { visibility: hidden; }
+
+@media (max-width: 1000px) {
+  html.v3 .page-header { padding: 150px 24px 48px; }
+  html.v3 section.insights-section { padding: 16px 24px 110px; }
+  html.v3 .insight-card { border-radius: 22px; }
+}
+@media (max-width: 640px) {
+  html.v3 .page-header { padding: 124px 20px 36px; }
+  html.v3 .page-header::before { background: linear-gradient(180deg, rgba(var(--scrim), 0.35) 0%, rgba(var(--scrim), 0.8) 60%, rgba(var(--scrim), 0.86) 100%); }
+  html.v3 .page-title { font-size: clamp(36px, 10.5vw, 46px); margin-bottom: 18px; }
+  html.v3 .page-subtitle { font-size: 16px; }
+  html.v3 section.insights-section { padding: 8px 16px 80px; }
+  html.v3 .insights-grid { gap: 14px; }
+  html.v3 .insight-card-header, html.v3 .insight-card--featured .insight-card-header { min-height: 150px; padding: 20px 22px 20px; }
+  html.v3 .insight-header-title, html.v3 .insight-card--featured .insight-header-title { font-size: 21px; }
+  html.v3 .insight-card-body, html.v3 .insight-card--featured .insight-card-body { padding: 20px 22px 22px; }
+  html.v3 .insight-desc, html.v3 .insight-card--featured .insight-desc { font-size: 14.5px; }
+  html.v3 .insight-meta { margin-top: 18px; padding-top: 16px; }
+}
+
+/* ---------- ARTICLE ---------- */
+html.v3 .article-wrap { padding-top: 84px; }
+html.v3 .article-header { border-bottom-color: var(--rule); }
+html.v3 .article-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
+html.v3 .article-top .article-back { margin-bottom: 0; }
+html.v3 .article-back, html.v3 .article-tag, html.v3 .article-byline { color: var(--text-faint); }
+html.v3 .article-back:hover { color: var(--text); }
+html.v3 .article-byline .dot { color: var(--text-faint); opacity: 0.6; }
+html.v3 .article-title { color: var(--text); letter-spacing: -0.035em; text-wrap: balance; }
+html.v3 .article-body p, html.v3 .article-body ol li { color: var(--read); }
+html.v3 .article-body h2, html.v3 .article-body h3, html.v3 .article-body strong, html.v3 .article-body ol li strong,
+html.v3 .article-closing p { color: var(--text); }
+html.v3 .article-body hr { border-top-color: var(--rule); }
+
+html.v3 .comparison-table { border-color: var(--rule); }
+html.v3 .comparison-table th, html.v3 .comparison-table td { border-bottom-color: var(--rule); color: var(--read); }
+html.v3 .comparison-table thead th, html.v3 .comparison-table thead th:first-child { background: var(--stat-bg); color: var(--stat-ink); }
+html.v3 .comparison-table tbody td, html.v3 .comparison-table tbody th { background: transparent; }
+html.v3 .comparison-table tbody tr:nth-child(even) td, html.v3 .comparison-table tbody tr:nth-child(even) th { background: var(--table-alt); }
+html.v3 .comparison-table tbody th { color: var(--text); }
+
+html.v3 .article-cta { border-top-color: var(--rule); }
+html.v3 .article-cta p { color: var(--text-faint); }
+html.v3 .article-cta .article-cta-pill { background: var(--chip-bg); border-color: var(--line); box-shadow: none; color: var(--text) !important; }
+html.v3 .article-cta a { background: var(--btn-bg); color: var(--btn-fg); transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s; }
+html.v3 .article-cta a:active { transform: scale(0.97); }
+
+/* Held back until the typeface has arrived (see the small script in each article's head) */
+html.v3i-wait :is(.article-body, .article-cta) { opacity: 0; }
+html.v3i-wait .read-mode { opacity: 0; animation: none; }
+
+/* Light / dark reading switch */
+.read-mode {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; flex: none;
+  padding: 3px; border-radius: 980px; background: var(--chip-bg); border: 1px solid var(--line);
+}
+.read-mode::before {
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+  border-radius: 980px; background: var(--thumb); box-shadow: var(--thumb-shadow);
+  transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-look="light"] .read-mode::before { transform: translateX(0); }
+.read-mode button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 32px; padding: 0 14px 0 12px; border: 0; border-radius: 980px; background: none; cursor: pointer;
+  font: 500 13px/1 var(--font); color: var(--text-faint); transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.read-mode button svg { width: 14px; height: 14px; flex: none; }
+.read-mode button[aria-pressed="true"] { color: var(--text); }
+@media (hover: hover) { .read-mode button:hover { color: var(--text); } }
+/* a full-size target for a thumb */
+@media (hover: none) { .read-mode button { min-height: 38px; padding: 0 16px 0 14px; } }
+/* it arrives with the rest of the article's heading */
+.read-mode { animation: read-mode-in 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.06s both; }
+@keyframes read-mode-in { from { opacity: 0; transform: translateY(18px); } }
+
+/* The change of mode eases instead of snapping (only while switching, never on load) */
+html.look-switching, html.look-switching body, html.look-switching nav, html.look-switching .article-header,
+html.look-switching .article-body :is(p, li, h2, h3, strong, th, td, hr), html.look-switching .article-title,
+html.look-switching .article-closing p, html.look-switching .comparison-table, html.look-switching .article-cta,
+html.look-switching .article-cta :is(p, a), html.look-switching .read-mode, html.look-switching footer {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease !important;
+}
+
+@media (max-width: 640px) {
+  html.v3 .article-wrap { padding-top: 76px; }
+  html.v3 .article-top { margin-bottom: 24px; }
+}
+/* On phones the menu bar cannot blur what passes under it, so on these reading pages it is all but solid */
+@media (max-width: 1000px), (hover: none) {
+  html.v3[data-look="light"] nav { background: rgba(var(--scrim), 0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-mode { animation: none; }
+  .read-mode::before { transition: none; }
+  html.look-switching, html.look-switching * { transition: none !important; }
+}
+
+/* The heading's lines are fixed while its words rise (see insights.js) */
+html.v3 .page-title .v3-line { display: block; white-space: nowrap; }
+
+/* Phone menu text on Insights and the article pages: same size and weight as on the home page */
+html.v3 .mobile-menu-link { font-size: 16px; font-weight: 500; line-height: 25.6px; padding: 12px 4px; }
+
+/* Phone menu on Insights and the article pages: same spacing as on the home page */
+html.v3 .mobile-menu { gap: 4px; }
+
+/* Menu button on Insights and the article pages: same size and behaviour as on the home page */
+html.v3 .mobile-menu-btn {
+  justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 8px;
+  margin-right: 0; border-radius: 8px; position: relative; z-index: 101;
+}
+html.v3 .mobile-menu-btn span { width: 100%; transition: transform 0.25s, opacity 0.25s; transform-origin: center; }
+html.v3:has(.mobile-menu.open) .mobile-menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+html.v3:has(.mobile-menu.open) .mobile-menu-btn span:nth-child(2) { opacity: 0; }
+html.v3:has(.mobile-menu.open) .mobile-menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Top bar text on the article pages: same line height as on the home page */
+html.v3 nav, html.v3 .nav-logo, html.v3 .nav-links, html.v3 .nav-links li, html.v3 .nav-links a { line-height: 1.6; }
+
+/* Phone menu opens the way it does on the home page: the panel fades in, then the links rise in one after another */
+html.v3 .mobile-menu {
+  display: flex; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+html.v3 .mobile-menu.open { opacity: 1; visibility: visible; pointer-events: auto; }
+html.v3 .mobile-menu-link {
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0s linear 0.25s, transform 0s linear 0.25s;
+}
+html.v3 .mobile-menu.open .mobile-menu-link { opacity: 1; transform: translateY(0); transition: opacity 0.3s ease, transform 0.3s ease; }
+html.v3 .mobile-menu.open .mobile-menu-link:nth-child(1) { transition-delay: 60ms; }
+html.v3 .mobile-menu.open .mobile-menu-link:nth-child(2) { transition-delay: 120ms; }
+html.v3 .mobile-menu.open .mobile-menu-link:nth-child(3) { transition-delay: 180ms; }
+html.v3 .mobile-menu.open .mobile-menu-link:nth-child(4) { transition-delay: 240ms; }
+html.v3 .mobile-menu.open .mobile-menu-link:nth-child(5) { transition-delay: 300ms; }
+html.v3 .mobile-menu.open .mobile-menu-link:nth-child(6) { transition-delay: 360ms; }
+html.v3 .mobile-menu.open .mobile-menu-link:nth-child(7) { transition-delay: 420ms; }
+@media (prefers-reduced-motion: reduce) {
+  html.v3 .mobile-menu, html.v3 .mobile-menu-link, html.v3 .mobile-menu.open .mobile-menu-link { transition: none; }
+}
+
+/* Article byline: each item stays whole; on narrow phones it is set slightly smaller so the line fits */
+html.v3 .article-byline { flex-wrap: wrap; row-gap: 4px; }
+html.v3 .article-byline > * { white-space: nowrap; }
+@media (max-width: 400px) { html.v3 .article-byline { font-size: 13px; gap: 8px; } }

@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" class="v3" data-look="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Is Your Store Readable by an AI Buying Agent? - Spectertime</title>
 <meta name="description" content="If the answer to a customer's question only lives with someone who picks up the phone, that's where you should start.">
 <link rel="canonical" href="https://spectertime.ai/insights/is-your-store-readable-by-an-ai-buying-agent/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <meta property="og:title" content="Is Your Store Readable by an AI Buying Agent?">
 <meta property="og:description" content="If the answer to a customer's question only lives with someone who picks up the phone, that's where you should start.">
 <meta property="og:type" content="article">
@@ -14,7 +17,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -110,6 +113,20 @@
   /* Initial hidden state for load-in animation */
   .article-back, .article-tag, .article-title, .article-byline { opacity: 0; transform: translateY(18px); }
 </style>
+<!-- V2 look: new styles, and the reading mode the visitor chose last time (dark unless they picked light) -->
+<script>
+  try { if (localStorage.getItem('st-reading') === 'light') document.documentElement.dataset.look = 'light'; } catch (e) {}
+  // The article waits for its typeface, so no line re-breaks while you are looking at it
+  document.documentElement.classList.add('v3i-wait');
+  setTimeout(function () { document.documentElement.classList.remove('v3i-wait'); }, 3500);
+  window.__v3Type = function (go) {
+    var ran = false, run = function () { if (ran) return; ran = true; document.documentElement.classList.remove('v3i-wait'); go(); };
+    setTimeout(run, 2000);
+    try { Promise.all(['400', '500', '600'].map(function (w) { return document.fonts.load(w + ' 20px Inter'); })).then(run, run); } catch (e) { run(); }
+  };
+</script>
+<link rel="stylesheet" href="/v3/v3.css">
+<link rel="stylesheet" href="/v3/insights.css">
 </head>
 <body>
 
@@ -145,7 +162,13 @@
   <div class="article-container">
 
     <header class="article-header">
-      <a href="/insights/" class="article-back">← Insights</a>
+      <div class="article-top">
+        <a href="/insights/" class="article-back">← Insights</a>
+        <div class="read-mode" role="group" aria-label="Reading mode">
+          <button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.3 3.3l1.1 1.1M11.6 11.6l1.1 1.1M3.3 12.7l1.1-1.1M11.6 4.4l1.1-1.1"/></svg>Light</button>
+          <button type="button" data-mode="dark" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 9.6A5.9 5.9 0 0 1 6.4 2.4a5.9 5.9 0 1 0 7.2 7.2z"/></svg>Dark</button>
+        </div>
+      </div>
       <p class="article-tag">Retail</p>
       <h1 class="article-title">Is Your Store Readable by an AI Buying Agent?</h1>
       <div class="article-byline">
@@ -252,6 +275,7 @@ document.addEventListener('click', function(e) {
 </script>
 
 <script>
+(window.__v3Type || function (go) { go(); })(function () {
 // Fade-in on scroll - same mechanism as homepage
 const _observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -285,6 +309,10 @@ function _revealGroup(selector, { y = 28, dur = 0.7, gap = 80 } = {}) {
 _revealGroup('.article-body > p, .article-body > ol, .article-body > hr, .article-body h2, .article-body h3, .article-body .comparison-table', { y: 18, dur: 0.7, gap: 0 });
 _revealGroup('.article-closing', { y: 18, gap: 0 });
 _revealGroup('.article-cta', { y: 18, gap: 0 });
+});
 </script>
+
+<!-- V2 look: the light / dark reading switch -->
+<script src="/v3/insights.js"></script>
 </body>
 </html>

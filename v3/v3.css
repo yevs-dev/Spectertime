@@ -1,0 +1,526 @@
+/* Spectertime V3: the scene is the page.
+   Loaded after the original inline styles; every rule is prefixed with html.v3 so it wins. */
+
+html.v3 {
+  --bg: #060607;
+  --white: #121215;
+  --surface: #121215;
+  --panel: rgba(17, 17, 20, 0.64);
+  --panel-solid: #121215;
+  --nav-bg: rgba(14, 14, 16, 0.58);
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --border: rgba(255, 255, 255, 0.10);
+  --text: #f5f5f7;
+  --text-muted: #a1a1a6;
+  --text-faint: #86868b;
+  --accent: #f5f5f7;
+  --btn-bg: #f5f5f7;
+  --btn-fg: #0a0a0b;
+  --chip-bg: rgba(255, 255, 255, 0.06);
+  --field: rgba(255, 255, 255, 0.04);
+  --stat-bg: #f5f5f7;
+  --stat-ink: #1d1d1f;
+  --stat-ink-2: rgba(29, 29, 31, 0.42);
+  --stat-dot: rgba(29, 29, 31, 0.16);
+  --scrim: 6, 6, 7;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+html.v3[data-look="light"] {
+  --bg: #f5f5f7;
+  --white: #ffffff;
+  --surface: #ffffff;
+  --panel: rgba(255, 255, 255, 0.76);
+  --panel-solid: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.72);
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.20);
+  --border: rgba(0, 0, 0, 0.08);
+  --text: #1d1d1f;
+  --text-muted: #6e6e73;
+  --text-faint: #86868b;
+  --accent: #1d1d1f;
+  --btn-bg: #1d1d1f;
+  --btn-fg: #ffffff;
+  --chip-bg: rgba(0, 0, 0, 0.04);
+  --field: #ffffff;
+  --stat-bg: #1d1d1f;
+  --stat-ink: #f5f5f7;
+  --stat-ink-2: rgba(245, 245, 247, 0.5);
+  --stat-dot: rgba(245, 245, 247, 0.16);
+  --scrim: 245, 245, 247;
+  color-scheme: light;
+}
+
+html.v3 body { background: var(--bg); color: var(--text); font-family: var(--font); }
+
+/* The scene: one fixed canvas behind the whole page */
+#v3-scene { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: var(--v3-canvas-h, 100lvh); z-index: 0; display: block; pointer-events: none; background: var(--bg); }
+html.v3 section, html.v3 .stats-bar, html.v3 footer, html.v3 #contact + div { position: relative; z-index: 1; }
+html.v3 body > hr { display: none; }
+
+/* ---------- NAV: floating glass pill ---------- */
+html.v3 nav {
+  top: 12px; left: 12px; right: 12px; max-width: 1264px; margin: 0 auto;
+  border-radius: 980px; border: 1px solid var(--line);
+  background: var(--nav-bg); font-family: var(--font);
+}
+html.v3 .nav-inner { max-width: none; height: 56px; padding: 0 8px 0 24px; }
+html.v3 .nav-logo { color: var(--text); }
+html.v3 .nav-links { gap: 26px; }
+html.v3 .nav-links a { color: var(--text-muted); }
+html.v3 .nav-links a:hover, html.v3 .nav-links a.active { color: var(--text); }
+html.v3 .nav-cta { background: var(--btn-bg); color: var(--btn-fg); padding: 9px 20px; }
+html.v3 .nav-hamburger span { background: var(--text); }
+html.v3 .mobile-menu {
+  top: 78px; left: 12px; right: 12px; border-radius: 24px; border: 1px solid var(--line);
+  background: var(--panel-solid); padding: 8px 20px 16px;
+}
+html.v3 .mobile-menu-link { color: var(--text); border-bottom-color: var(--line); }
+html.v3 .mobile-menu-link:last-child { border-bottom: none; }
+@media (max-width: 960px) { html.v3 .nav-links { gap: 16px; } }
+/* Bar links stay on one line. At 1000px and below they no longer fit, so the bar shows the menu button instead. */
+html.v3 .nav-links { width: max-content; }
+html.v3 .nav-links a { white-space: nowrap; }
+@media (max-width: 1000px) {
+  html.v3 .nav-links, html.v3 .nav-cta { display: none; }
+  html.v3 .nav-hamburger { display: flex !important; }
+}
+
+/* ---------- BUTTONS ---------- */
+html.v3 .btn-primary, html.v3 .form-submit { background: var(--btn-bg); color: var(--btn-fg); }
+html.v3 .btn-secondary { color: var(--text); border-color: var(--line-strong); font-family: var(--font); }
+html.v3 .btn-secondary:hover { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+html.v3 .btn-primary, html.v3 .btn-secondary, html.v3 .nav-cta, html.v3 .form-submit, html.v3 .carousel-btn {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+html.v3 .btn-primary:active, html.v3 .btn-secondary:active, html.v3 .nav-cta:active, html.v3 .form-submit:active, html.v3 .carousel-btn:active { transform: scale(0.97); }
+html.v3 :is(a, button, input, textarea):focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* ---------- HERO ---------- */
+html.v3 #hero {
+  min-height: 100svh; min-height: var(--v3-h, 100svh); padding: 120px 32px 9vh; display: flex; align-items: flex-end;
+  text-align: left; background: transparent; overflow: visible;
+}
+html.v3 #hero canvas#net { display: none; }
+html.v3 #hero .hero-mask {
+  background: linear-gradient(90deg, rgba(var(--scrim), 0.88) 0%, rgba(var(--scrim), 0.6) 36%, rgba(var(--scrim), 0) 66%);
+}
+html.v3 #hero .container {
+  width: 100%; max-width: 1240px; display: grid; grid-template-columns: auto 1fr;
+  column-gap: 16px; align-items: center;
+}
+html.v3 .hero-avatar { grid-column: 1; width: 56px; height: 56px; margin: 0; border: 1px solid var(--line-strong); background: var(--panel-solid); }
+html.v3 .hero-label { grid-column: 2; margin: 0; color: var(--text-muted); font-size: 12px; letter-spacing: 0.1em; }
+html.v3 .hero-title {
+  grid-column: 1 / -1; margin: 30px 0 28px; max-width: 11.6em; text-align: left;
+  font-size: clamp(48px, 7.4vw, 106px); line-height: 0.98; letter-spacing: -0.045em;
+  font-weight: 600; color: var(--text); text-wrap: balance;
+}
+html.v3 .hero-title > span { white-space: normal !important; }
+html.v3 .hero-title-large { font-size: 1em; }
+html.v3 .hero-sub { grid-column: 1 / -1; margin: 0 0 36px; max-width: 30em; font-size: clamp(17px, 1.5vw, 21px); color: var(--text-muted); }
+html.v3 .hero-actions { grid-column: 1 / -1; justify-content: flex-start; }
+
+/* ---------- TICKER ---------- */
+html.v3 .stats-bar {
+  background: rgba(var(--scrim), 0.42); border-color: var(--line);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+html.v3 .stats-bar::before, html.v3 .stats-bar::after { display: none; }
+html.v3 .stat-num { color: var(--text); }
+html.v3 .stat-label { color: var(--text-muted); }
+
+/* ---------- CHAPTERS ---------- */
+html.v3 section { padding: 150px 32px; }
+html.v3 #consulting, html.v3 #services, html.v3 #how, html.v3 #about, html.v3 #portfolio, html.v3 #contact { background: transparent; }
+html.v3 .container { max-width: 1240px; }
+
+html.v3 .section-header { align-items: flex-start; text-align: left; margin-bottom: 56px; position: relative; }
+html.v3 .section-header::before {
+  content: ''; position: absolute; inset: -90px -110px -90px -160px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--scrim), 0.94) 45%, rgba(var(--scrim), 0));
+}
+html.v3 .section-eyebrow, html.v3 .about-content .eyebrow, html.v3 .about-eyebrow-mobile {
+  color: var(--text-faint); font-size: 12px; letter-spacing: 0.1em; margin-bottom: 20px;
+}
+html.v3 .section-title, html.v3 .contact-title {
+  font-size: clamp(36px, 4.5vw, 68px) !important; white-space: normal !important; max-width: none !important;
+  text-align: left; margin: 0; line-height: 1.02; letter-spacing: -0.04em; font-weight: 600;
+  color: var(--text); text-wrap: balance;
+}
+html.v3 .section-sub {
+  text-align: left; margin: 24px 0 0; max-width: 30em !important; white-space: normal !important;
+  font-size: 17px; color: var(--text-muted);
+}
+
+@media (min-width: 1001px) {
+  html.v3 :is(#consulting, #services, #how, #portfolio) > .container {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 72px; align-items: start;
+  }
+  html.v3 :is(#consulting, #services, #how, #portfolio) > .container > * { grid-column: 2; }
+  html.v3 :is(#consulting, #services, #how, #portfolio) > .container > .section-header {
+    grid-column: 1; grid-row: 1 / span 6; position: sticky; top: 132px; margin: 0;
+  }
+}
+
+/* Glass panels: everything smaller than a headline sits on one */
+html.v3 :is(.service-card, .csteps, .consulting-banner, .step, .about-content, .contact-form-card, .portfolio-card) {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 28px; box-shadow: none;
+}
+@media (min-width: 1001px) and (hover: hover) {
+  html.v3 :is(.service-card, .csteps, .consulting-banner, .step, .about-content, .contact-form-card, .portfolio-card) {
+    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  }
+}
+html.v3 nav { -webkit-backdrop-filter: saturate(160%) blur(20px); backdrop-filter: saturate(160%) blur(20px); }
+
+/* Cards */
+html.v3 .consulting-cards { margin-top: 0; gap: 16px; }
+html.v3 .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+html.v3 .service-card { padding: 30px 28px 28px; transition: border-color 0.3s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+html.v3 .service-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.07), transparent 60%);
+  transition: opacity 0.3s;
+}
+html.v3[data-look="light"] .service-card::before { background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 0, 0, 0.04), transparent 60%); }
+@media (hover: hover) {
+  html.v3 .service-card:hover { box-shadow: none; transform: translateY(-4px); border-color: var(--line-strong); }
+  html.v3 .service-card:hover::before { opacity: 1; }
+}
+html.v3 .service-icon { background: var(--chip-bg); color: var(--text); }
+html.v3 .service-icon svg, html.v3 .step-icon svg { stroke: currentColor; }
+html.v3 .service-title, html.v3 .step-title, html.v3 .cstep-title, html.v3 .portfolio-title, html.v3 .consulting-col-title, html.v3 .consulting-banner-title { color: var(--text); }
+html.v3 .service-desc, html.v3 .step-desc, html.v3 .cstep-desc, html.v3 .portfolio-desc { color: var(--text-muted); }
+html.v3 .service-detail { border-top-color: var(--line); }
+html.v3 .service-detail-label { color: var(--text-faint); }
+html.v3 .tool-chip { background: var(--chip-bg); border-color: var(--line); color: var(--text-muted); }
+html.v3 .tool-chip svg path { fill: currentColor; }
+html.v3:not([data-look="light"]) .tool-chip img { background: #fff; border-radius: 3px; padding: 1px; width: 14px; height: 14px; }
+
+/* The four possible answers: one panel, read top to bottom */
+html.v3 .csteps { flex-direction: column; align-items: stretch; margin-top: 16px; padding: 34px 36px; }
+html.v3 .cstep { display: grid; grid-template-columns: 64px 1fr; column-gap: 24px; text-align: left; flex: none; width: 100%; }
+html.v3 .cstep-circle {
+  grid-column: 1; grid-row: 1 / 3; align-self: center; width: 64px; height: 64px; margin: 0;
+  background: transparent; border-color: var(--line-strong); color: var(--text);
+}
+html.v3 .cstep-title { grid-column: 2; grid-row: 1; align-self: end; padding: 0; margin: 0 0 4px; font-size: 21px; white-space: normal !important; }
+html.v3 .cstep-desc { grid-column: 2; grid-row: 2; align-self: start; padding: 0; }
+html.v3 .cstep--muted .cstep-title { color: var(--text-muted); }
+html.v3 .cstep-line { flex: none; width: 32px; height: 22px; min-width: 0; background: none; border-right: 1px solid var(--line-strong); margin: 4px 0; }
+
+/* Consulting banner */
+html.v3 .consulting-banner { margin-top: 16px; padding: 36px 40px; }
+html.v3 .consulting-banner-top { padding-right: 0; }
+html.v3 .consulting-banner-sub { white-space: normal !important; color: var(--text-muted); max-width: 34em; }
+html.v3 .consulting-banner-divider { border-top-color: var(--line); }
+html.v3 .consulting-banner-col-sep { background: var(--line); }
+html.v3 .consulting-col-sub, html.v3 .consulting-col-desc { color: var(--text-muted); }
+html.v3 .consulting-banner-btn { position: static; align-self: flex-start; margin-top: 30px; }
+
+/* How it works: a vertical path */
+html.v3 .steps-grid { display: flex; flex-direction: column; gap: 16px; }
+html.v3 .steps-rail { display: none; }
+html.v3 .step {
+  display: grid; grid-template-columns: 72px 1fr; column-gap: 28px; text-align: left;
+  padding: 34px 36px 36px; z-index: auto;
+}
+html.v3 .step > * { grid-column: 2; }
+html.v3 .step-num { margin-bottom: 10px; color: var(--text-faint); font-size: 12px; letter-spacing: 0.1em; }
+html.v3 .step-icon {
+  grid-column: 1; grid-row: 1 / span 6; align-self: start; margin: 0;
+  background: transparent; border-color: var(--line-strong); color: var(--text);
+}
+html.v3 .step-title { text-align: left; font-size: 24px; letter-spacing: -0.02em; }
+html.v3 .step-desc { max-width: 34em; margin: 0; }
+html.v3 .step-price { text-align: left; color: var(--text); font-size: 32px; letter-spacing: -0.03em; line-height: 1.1; margin-top: 18px; }
+html.v3 .step-meta { max-width: none; margin: 10px 0 0; color: var(--text-faint); }
+html.v3 .step:not(:last-child)::after {
+  content: ''; position: absolute; left: 72px; top: 118px; bottom: -17px; width: 1px;
+  background: var(--line-strong); transform: scaleY(var(--rail, 1)); transform-origin: top;
+}
+html.v3 .step-info-icon { color: var(--text-muted); }
+html.v3 .step-info-icon::after { background: var(--btn-bg); color: var(--btn-fg); }
+
+/* About */
+html.v3 .about-img { background: var(--panel-solid); border-color: var(--line); border-radius: 28px; }
+html.v3 .about-content { padding: 44px 48px; }
+html.v3 .about-title { font-size: clamp(26px, 3.1vw, 44px); letter-spacing: -0.035em; line-height: 1.08; color: var(--text); }
+html.v3 .about-text { color: var(--text-muted); }
+html.v3 .about-text strong { color: var(--text); }
+@media (min-width: 1001px) {
+  html.v3 .about-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; }
+}
+
+/* Case studies: each card leads with its result on a light panel, the story sits below on glass */
+html.v3 .portfolio-card { overflow: hidden; display: flex; flex-direction: column; }
+html.v3 .portfolio-card:hover { transform: translateY(-4px); }
+html.v3 .portfolio-stat {
+  position: relative; background: var(--stat-bg); border-radius: 0;
+  align-items: flex-start; justify-content: flex-end; text-align: left;
+  min-height: 168px; padding: 26px 28px 24px;
+}
+/* a corner of the page's dot field, printed on the panel */
+html.v3 .portfolio-stat::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  /* the fade is painted over the dots (cheaper for a phone to move than a mask) */
+  background-image:
+    radial-gradient(120% 120% at 100% 0%, transparent 0%, var(--stat-bg) 62%),
+    radial-gradient(circle, var(--stat-dot) 1.1px, transparent 1.6px);
+  background-size: auto, 13px 13px; background-position: 0 0, right 10px top 10px;
+}
+html.v3 .portfolio-stat > * { position: relative; }
+html.v3 .stat-before-after { justify-content: flex-start !important; gap: 6px 8px !important; flex-wrap: wrap; }
+/* where it started is quiet, where it ended is in full ink */
+html.v3 .stat-val, html.v3 .stat-big {
+  color: var(--stat-ink-2); font-weight: 600; line-height: 1.15;
+  font-size: 15px !important; letter-spacing: 0.05em !important; text-transform: uppercase;
+}
+html.v3 .stat-val--after, html.v3 .stat-big { color: var(--stat-ink); }
+html.v3 .stat-arrow-icon { color: var(--stat-ink-2); font-size: 15px; }
+/* the one result that is a number is set as a number, at every screen size */
+html.v3 .portfolio-card:first-child :is(.stat-val, .stat-arrow-icon) {
+  font-size: 28px !important; letter-spacing: -0.03em !important; text-transform: none;
+}
+html.v3 .portfolio-card:first-child .stat-before-after { flex-wrap: nowrap; white-space: nowrap; }
+html.v3 .portfolio-stat .stat-label { color: var(--stat-ink-2); font-size: 13px; margin-top: 8px; }
+html.v3 .portfolio-body { background: transparent; border-radius: 0; padding: 24px 28px 30px; flex: 1; }
+html.v3 .portfolio-tag { color: var(--text-faint); }
+html.v3 .portfolio-title { font-size: 18px; line-height: 1.3; margin-bottom: 10px; }
+html.v3 .portfolio-desc { font-size: 14.5px; line-height: 1.6; }
+
+@media (min-width: 1001px) {
+  /* Desktop: no slider. All five are laid out beside the heading: one wide, then two rows of two. */
+  html.v3 .portfolio-carousel-wrapper { display: block; }
+  html.v3 #portfolio .carousel-btn { display: none; }
+  html.v3 .portfolio-carousel { overflow: visible; padding: 0; margin: 0; }
+  html.v3 .portfolio-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+    transform: none !important; transition: none; will-change: auto;
+  }
+  html.v3 .portfolio-card { flex: none; }
+  html.v3 .portfolio-card:first-child {
+    grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+  }
+  html.v3 .portfolio-card:first-child .portfolio-stat { min-height: 250px; padding: 30px; }
+  html.v3 .portfolio-card:first-child :is(.stat-val, .stat-arrow-icon) { font-size: clamp(22px, calc(2.6vw - 4px), 30px) !important; }
+  html.v3 .portfolio-card:first-child .stat-label { font-size: 14px; margin-top: 10px; }
+  html.v3 .portfolio-card:first-child .portfolio-body { padding: 32px; display: flex; flex-direction: column; justify-content: center; }
+}
+html.v3 .carousel-btn { background: var(--panel-solid); border-color: var(--line-strong); color: var(--text); }
+html.v3 .carousel-btn:hover { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+
+/* Contact */
+html.v3 .contact-sub { color: var(--text-muted); }
+html.v3 .contact-form-card { padding: 40px; width: 100%; }
+@media (min-width: 1001px) {
+  html.v3 .contact-wrapper {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 72px;
+    align-items: start; text-align: left;
+  }
+  html.v3 .contact-title { grid-column: 1; margin: 0 0 24px; }
+  html.v3 .contact-sub { grid-column: 1; text-align: left; margin-bottom: 0; }
+  html.v3 .contact-form-card { grid-column: 2; grid-row: 1 / span 3; }
+}
+html.v3 .form-group label { color: var(--text); }
+html.v3 input, html.v3 textarea, html.v3 select { background: var(--field); border-color: var(--line-strong); color: var(--text); font-family: var(--font); }
+html.v3 input:focus, html.v3 textarea:focus, html.v3 select:focus { border-color: var(--text-muted); }
+html.v3 input::placeholder, html.v3 textarea::placeholder { color: var(--text-faint); }
+html.v3 .form-note { color: var(--text-faint); }
+
+/* Footer */
+html.v3 footer { background: transparent; border-top-color: var(--line); }
+html.v3 .footer-logo { color: var(--text); }
+html.v3 .footer-links a { color: var(--text-muted); }
+html.v3 .footer-links a:hover { color: var(--text); }
+html.v3 .footer-copy { color: var(--text-faint); }
+
+/* Popups: white windows over the dark page */
+html.v3 .modal {
+  --white: #ffffff; --surface: #ffffff; --panel-solid: #ffffff;
+  --line: rgba(0, 0, 0, 0.08); --line-strong: rgba(0, 0, 0, 0.20); --border: rgba(0, 0, 0, 0.08);
+  --text: #1d1d1f; --text-muted: #6e6e73; --text-faint: #86868b; --accent: #1d1d1f;
+  --btn-bg: #1d1d1f; --btn-fg: #ffffff; --chip-bg: rgba(0, 0, 0, 0.05); --field: #ffffff;
+  color-scheme: light;
+}
+/* About window with no video: the video slot stays in the page, hidden, and the story takes the full width.
+   Remove "story-no-video" from the window to bring the two-column layout back. */
+html.v3 .modal-story.story-no-video { max-width: 900px; }
+@media (min-width: 769px) {
+  html.v3 .story-no-video .story-text { padding: 48px 64px; }
+}
+html.v3 .story-no-video .story-video { display: none; }
+html.v3 .story-no-video .story-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-height: 0; }
+html.v3 .modal-overlay { background: rgba(0, 0, 0, 0.62); }
+html.v3 .modal { background: var(--panel-solid); color: var(--text); border: 1px solid var(--line); }
+html.v3 .modal-close, html.v3 .story-close { background: var(--chip-bg); color: var(--text-muted); }
+html.v3 .modal-close:hover, html.v3 .story-close:hover { background: var(--line-strong); }
+html.v3 .story-title-mobile { background: var(--panel-solid); }
+html.v3 .modal-desc, html.v3 .story-content p { color: var(--text-muted); }
+html.v3 .story-subhead { color: var(--text); }
+
+/* ---------- Words that rise ---------- */
+.v3-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.1em 0.05em 0.18em; margin: -0.1em -0.05em -0.18em; }
+.v3-wi { display: inline-block; }
+
+/* Start states (only while scripts are loading or running; removed if they fail) */
+html.v3-anim :is(.hero-avatar, .hero-label, .hero-sub, .hero-actions, .service-card, .csteps, .consulting-banner, .step,
+  .about-img, .about-content, .portfolio-card, .contact-form-card, .section-eyebrow, .section-sub, .contact-sub) { opacity: 0; }
+html.v3-anim :is(.hero-title, .section-title, .contact-title, .about-title) { visibility: hidden; }
+
+/* ---------- Look switch ---------- */
+.v3-switch {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 90;
+  display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 980px;
+  background: var(--nav-bg); border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  font: 500 12px/1 var(--font); color: var(--text-faint);
+}
+.v3-switch span { padding: 0 8px 0 12px; }
+.v3-switch button, .v3-switch a {
+  font: inherit; color: var(--text-muted); background: none; border: none; border-radius: 980px;
+  padding: 9px 14px; cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.v3-switch button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1000px) {
+  html.v3 section { padding: 100px 28px; }
+  html.v3 .section-header::before { inset: -60px -28px; }
+  html.v3 #hero { padding: 120px 28px 8vh; }
+  html.v3 .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.v3 .contact-title { margin-bottom: 20px; }
+  html.v3 .contact-wrapper { align-items: stretch; text-align: left; }
+  html.v3 .contact-sub { text-align: left; }
+}
+@media (max-width: 768px) {
+  html.v3 section { padding: 76px 20px; }
+  html.v3 #hero { padding: 104px 20px 44px; }
+  html.v3 #hero .hero-mask { background: linear-gradient(180deg, rgba(var(--scrim), 0.1) 0%, rgba(var(--scrim), 0.78) 46%, rgba(var(--scrim), 0.9) 100%); }
+  html.v3 .hero-avatar { width: 48px; height: 48px; }
+  html.v3 .hero-label { font-size: 10px; }
+  html.v3 .hero-title { font-size: clamp(42px, 13vw, 76px); margin: 22px 0 20px; }
+  html.v3 .hero-sub { font-size: 16px; margin-bottom: 26px; }
+  html.v3 .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  html.v3 .hero-actions .btn-primary, html.v3 .hero-actions .btn-secondary { width: 100%; min-width: 0; }
+  html.v3 .section-header { margin-bottom: 36px; }
+  html.v3 .section-header::before { inset: -40px -20px; }
+  html.v3 .section-sub { font-size: 15px; margin-top: 16px; }
+  html.v3 .services-grid { grid-template-columns: 1fr; gap: 12px; }
+  html.v3 .consulting-cards { gap: 12px; }
+  html.v3 :is(.service-card, .csteps, .consulting-banner, .step, .about-content, .contact-form-card, .portfolio-card) { border-radius: 22px; }
+  html.v3 .csteps { padding: 24px 20px; margin-top: 12px; }
+  html.v3 .cstep { grid-template-columns: 52px 1fr; column-gap: 16px; }
+  html.v3 .cstep-circle { width: 52px; height: 52px; }
+  html.v3 .cstep-title { font-size: 18px; }
+  html.v3 .cstep-line { width: 26px; height: 16px; }
+  html.v3 .consulting-banner { padding: 26px 22px; margin-top: 12px; }
+  html.v3 .consulting-banner-btn { align-self: stretch; text-align: center; margin-top: 24px; }
+  html.v3 .steps-grid { gap: 12px; }
+  html.v3 .step { grid-template-columns: 52px 1fr; column-gap: 16px; padding: 24px 20px 26px; }
+  html.v3 .step-icon { width: 52px; height: 52px; }
+  html.v3 .step-icon svg { width: 22px; height: 22px; }
+  html.v3 .step-title { font-size: 19px; }
+  html.v3 .step-price { font-size: 26px; }
+  html.v3 .step:not(:last-child)::after { left: 46px; top: 86px; bottom: -13px; }
+  html.v3 #about { padding-left: 20px; padding-right: 20px; }
+  html.v3 .about-content { padding: 28px 22px; }
+  html.v3 .about-title { font-size: 24px; }
+  html.v3 .contact-form-card { padding: 26px 20px; }
+  html.v3 .contact-sub { margin-bottom: 28px; }
+  .v3-switch { bottom: 12px; }
+  .v3-switch span { display: none; }
+}
+@media (max-width: 480px) {
+  html.v3 section { padding: 64px 16px; }
+  html.v3 #hero { padding: 100px 16px 40px; }
+  html.v3 #about { padding-left: 16px; padding-right: 16px; }
+  html.v3 .service-card { padding: 22px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.v3 .ticker-track { animation: none; }
+  html.v3 * { scroll-behavior: auto !important; }
+}
+
+/* The direct email line sits over the field: give it its own small plate */
+html.v3 #contact + div p {
+  display: inline-block; padding: 9px 18px; border-radius: 980px;
+  background: rgba(var(--scrim), 0.72); color: var(--text-muted) !important;
+}
+
+/* Where panels cannot blur what is behind them (phones, tablets), make them nearly solid so text stays easy to read */
+@media (max-width: 1000px), (hover: none) {
+  html.v3 { --panel: rgba(15, 15, 18, 0.9); }
+  html.v3[data-look="light"] { --panel: rgba(255, 255, 255, 0.93); }
+}
+
+/* Phones and tablets: no live blur over the moving scene (it is the most expensive effect there) */
+@media (max-width: 1000px), (hover: none) {
+  html.v3 nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(var(--scrim), 0.9); }
+  .v3-switch { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(var(--scrim), 0.92); }
+  html.v3 .stats-bar { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* The moving ticker under the hero is not shown in this design. Its text stays in the page source. */
+html.v3 .stats-bar { display: none; }
+
+/* Keep the hero text and its shade on their own layers from the start, so the first scroll
+   does not have to create them (that creation is a visible hitch on phones). */
+html.v3 #hero .container, html.v3 #hero .hero-mask { will-change: opacity; }
+
+/* Case studies on phones and tablets: one row of cards, moved by the swipe in main.js. The page keeps
+   its normal up-and-down scrolling (pan-y); sideways movement belongs to the cards. */
+@media (max-width: 1000px) {
+  html.v3 .portfolio-carousel-wrapper { display: block; }
+  html.v3 #portfolio .carousel-btn { display: none; }
+  html.v3 .portfolio-carousel {
+    --cs-pad: 20px;
+    overflow: hidden; touch-action: pan-y;
+    margin: 0 calc(-1 * var(--cs-pad)); width: calc(100% + 2 * var(--cs-pad)); padding: 12px 0 20px;
+    -webkit-transform: none; transform: none;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  }
+  html.v3 .portfolio-grid {
+    display: flex; gap: 14px; width: max-content; padding: 0 var(--cs-pad);
+    transition: none !important; will-change: transform;
+  }
+  html.v3 .portfolio-card {
+    flex: 0 0 auto; width: min(calc(100vw - 72px), 420px); transition: none;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  }
+  html.v3 .portfolio-card:hover { transform: none; }
+}
+@media (max-width: 480px) {
+  html.v3 .portfolio-carousel { --cs-pad: 16px; }
+  html.v3 .portfolio-card { width: calc(100vw - 48px); }
+}
+
+/* ---------- In-between sizes (tablets) ---------- */
+/* About: the photo sits above the text instead of beside a squeezed column */
+@media (min-width: 769px) and (max-width: 1000px) {
+  html.v3 .about-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  html.v3 .about-img { width: 100%; max-width: 260px; margin: 0 auto; order: -1; }
+}
+
+/* Contact intro line: the same soft backdrop the section headings have, so it stays readable over the dots */
+html.v3 .contact-sub { position: relative; }
+html.v3 .contact-sub::before {
+  content: ''; position: absolute; inset: -26px -44px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--scrim), 0.92) 60%, rgba(var(--scrim), 0));
+}
+@media (max-width: 1000px) { html.v3 .contact-sub::before { inset: -20px -24px; } }
+
+/* Hero on small tablets: buttons side by side, heading sized like on larger tablets */
+@media (min-width: 600px) and (max-width: 768px) {
+  html.v3 .hero-actions { flex-direction: row; align-items: center; }
+  html.v3 .hero-actions .btn-primary, html.v3 .hero-actions .btn-secondary { width: auto; }
+  html.v3 .hero-title { font-size: clamp(42px, 7.4vw, 76px); }
+}
+
+/* Contact form thank-you message: the tick sits on a pale circle, so it is dark */
+html.v3 .contact-form-card > div > div[style*="border-radius:50%"] { color: #1d1d1f; }

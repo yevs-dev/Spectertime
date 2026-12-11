@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" class="v3" data-look="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,10 +20,13 @@
 <meta name="twitter:description" content="Practical thinking on AI, automation, and how to apply them in real business operations.">
 <meta name="twitter:image" content="https://spectertime.ai/og-image.png">
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -229,6 +232,13 @@
   /* Initial hidden state for load-in animation */
   .page-eyebrow, .page-title, .page-subtitle, .insight-card { opacity: 0; transform: translateY(18px); }
 </style>
+<!-- V2 look: new styles + safety switch (content shows even if scripts fail) -->
+<script>
+  document.documentElement.classList.add('v3i-anim');
+  setTimeout(function () { if (!window.__v3iReady) document.documentElement.classList.remove('v3i-anim'); }, 4000);
+</script>
+<link rel="stylesheet" href="/v3/v3.css">
+<link rel="stylesheet" href="/v3/insights.css">
 </head>
 <body>
 
@@ -351,6 +361,8 @@ document.addEventListener('click', function(e) {
 </script>
 
 <script>
+// The first design's fade-in. The V2 look brings its own (/v3/insights.js), so this one stands down.
+if (!document.documentElement.classList.contains('v3')) {
 // Fade-in on scroll - same mechanism as homepage
 const _observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -382,6 +394,14 @@ function _revealGroup(selector, { y = 28, dur = 0.7, gap = 80 } = {}) {
 
 // Scroll reveal for cards
 _revealGroup('.insight-card', { y: 28, gap: 80 });
+}
 </script>
+
+<!-- V2 look: motion + the field of points -->
+<script src="/v3/insights.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js" } }
+</script>
+<script type="module" src="/v3/insights-scene.js"></script>
 </body>
 </html>

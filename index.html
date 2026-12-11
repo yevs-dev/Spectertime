@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" class="v3">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spectertime - AI Consulting &amp; Implementation for Business</title>
 <meta name="description" content="AI consulting for businesses looking for clarity on where AI belongs and hands-on help putting the right solutions in place.">
 <link rel="canonical" href="https://spectertime.ai">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -24,7 +27,7 @@
 <meta name="twitter:image" content="https://spectertime.ai/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-padding-top: 50px; }
@@ -1045,6 +1048,27 @@
     .portfolio-card { flex: 0 0 calc(100vw - 48px); }
   }
 </style>
+<!-- V2 look: new styles + safety switch (content shows even if scripts fail) -->
+<script>
+  document.documentElement.classList.add('v3-anim');
+  try { document.documentElement.dataset.look = new URLSearchParams(location.search).get('look') || 'dark'; } catch (e) { document.documentElement.dataset.look = 'dark'; }
+  setTimeout(function () { if (!window.__v3ready) document.documentElement.classList.remove('v3-anim'); }, 5000);
+  // The first screen's height is fixed once, in pixels. If it followed the screen height it would
+  // grow and shrink every time the phone's browser bar slides, and the whole page would jump.
+  (function () {
+    var w = 0;
+    function pin() {
+      // A desktop window can be resized freely, so it keeps following; a phone only changes on rotation
+      var desk = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!desk && window.innerWidth === w) return;
+      w = window.innerWidth;
+      if (window.innerHeight) document.documentElement.style.setProperty('--v3-h', window.innerHeight + 'px');
+    }
+    pin();
+    window.addEventListener('resize', pin);
+  })();
+</script>
+<link rel="stylesheet" href="/v3/v3.css">
 </head>
 <body>
 
@@ -1575,13 +1599,12 @@
 
 <!-- Modal: My Story & Approach -->
 <div class="modal-overlay" id="modal-story">
-  <div class="modal modal-story">
+  <div class="modal modal-story story-no-video">
     <button class="story-close" onclick="closeModal('modal-story')">✕</button>
     <div class="story-scroll-area">
     <h3 class="story-title-mobile">My story & approach</h3>
     <div class="story-grid">
       <div class="story-video">
-        <iframe data-src="https://www.loom.com/embed/3726ed524dad462eba331014dff42dda?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true" allowfullscreen allow="fullscreen"></iframe>
       </div>
       <div class="story-text">
         <h3 class="modal-title">My story & approach</h3>
@@ -1858,6 +1881,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Portfolio carousel
 (function() {
+  // The new design moves these cards with the device's own scrolling, so this older code stays out of the way.
+  if (document.documentElement.classList.contains('v3')) return;
   const track = document.getElementById('portfolio-track');
   const prevBtn = document.getElementById('carousel-prev');
   const nextBtn = document.getElementById('carousel-next');
@@ -1887,6 +1912,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Portfolio mobile swipe
 (function() {
+  // The new design moves these cards with the device's own scrolling, so this older code stays out of the way.
+  if (document.documentElement.classList.contains('v3')) return;
   var carousel = document.querySelector('.portfolio-carousel');
   var track = document.getElementById('portfolio-track');
   if (!carousel || !track) return;
@@ -1970,182 +1997,17 @@ if (window.location.hash) {
   });
 }
 
-// Fade-in on scroll
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.1 });
-
-function revealGroup(selector, { y = 28, dur = 0.7, gap = 80 } = {}) {
-  document.querySelectorAll(selector).forEach((el, i) => {
-    el.style.opacity = '0';
-    el.style.transform = `translateY(${y}px)`;
-    el.style.transition = `opacity ${dur}s cubic-bezier(0.25,0.46,0.45,0.94) ${i * gap}ms, transform ${dur}s cubic-bezier(0.25,0.46,0.45,0.94) ${i * gap}ms`;
-    observer.observe(el);
-  });
-}
-
-// Hero - animate in on load (not scroll)
-['.hero-avatar', '.hero-label', '.hero-title', '.hero-sub', '.hero-actions'].forEach((sel, i) => {
-  const el = document.querySelector(sel);
-  if (!el) return;
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(18px)';
-  el.style.transition = `opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94)`;
-  setTimeout(() => {
-    el.style.opacity = '1';
-    el.style.transform = 'translateY(0)';
-  }, 60 + i * 90);
-});
-
-// Cards + steps
-revealGroup('.service-card, .step');
-// Section headings
-revealGroup('.section-title, .section-sub, .contact-title, .contact-sub', { y: 18, gap: 0 });
-// Stats bar items
-// stat-items are in the ticker (always visible near top) - no reveal needed
-// About section
-revealGroup('.about-img', { y: 18, gap: 0 });
-revealGroup('.about-title, .about-text', { y: 18, gap: 100 });
-// Contact form
-revealGroup('.contact-form-card', { y: 18, gap: 0 });
+// scroll reveal lives in /v3/motion.js
 </script>
 
-<script>
-(() => {
-  const canvas = document.getElementById('net');
-  const ctx = canvas.getContext('2d');
-  let w = 0, h = 0, dpr = 1;
-  const N = 28;
-  const MAX = 160;
-  const FLOW_COUNT = 8;
-  const nodes = [];
-  const flows = [];
-  const activeEdges = new Map();
-  const rand = (a, b) => a + Math.random() * (b - a);
 
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = Math.max(1, Math.floor(w * dpr));
-    canvas.height = Math.max(1, Math.floor(h * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
 
-  function seedNodes() {
-    nodes.length = 0;
-    for (let i = 0; i < N; i++)
-      nodes.push({ x: rand(0, w || 1), y: rand(0, h || 1), vx: rand(-0.12, 0.12), vy: rand(-0.12, 0.12) });
-  }
-
-  function nearestConnectedNode(from) {
-    const options = [];
-    for (let i = 0; i < N; i++) {
-      if (i === from) continue;
-      const dx = nodes[from].x - nodes[i].x, dy = nodes[from].y - nodes[i].y;
-      const d = Math.hypot(dx, dy);
-      if (d < MAX) options.push({ i, d });
-    }
-    if (!options.length) return (from + 1) % N;
-    options.sort((a, b) => a.d - b.d);
-    return options[Math.floor(Math.random() * Math.min(3, options.length))].i;
-  }
-
-  function spawnFlow() {
-    const a = (Math.random() * N) | 0;
-    return { a, b: nearestConnectedNode(a), t: 0, speed: rand(0.0015, 0.003), size: rand(1.6, 2.4), trail: rand(0.03, 0.06) };
-  }
-
-  function seedFlows() {
-    flows.length = 0;
-    for (let i = 0; i < FLOW_COUNT; i++) flows.push(spawnFlow());
-  }
-
-  function edgeKey(a, b) { return a < b ? `${a}-${b}` : `${b}-${a}`; }
-
-  function updateNodes() {
-    for (const n of nodes) {
-      n.x += n.vx; n.y += n.vy;
-      if (n.x < 0 || n.x > w) n.vx *= -1;
-      if (n.y < 0 || n.y > h) n.vy *= -1;
-      n.x = Math.max(0, Math.min(w, n.x));
-      n.y = Math.max(0, Math.min(h, n.y));
-    }
-  }
-
-  function drawBaseNetwork() {
-    for (let i = 0; i < N; i++) {
-      for (let j = i + 1; j < N; j++) {
-        const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
-        const d = Math.hypot(dx, dy);
-        if (d < MAX) {
-          ctx.strokeStyle = 'rgba(29,29,31,' + (0.30 * (1 - d / MAX)).toFixed(3) + ')';
-          ctx.lineWidth = 0.9;
-          ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
-        }
-      }
-    }
-  }
-
-  function updateAndDrawFlows() {
-    activeEdges.clear();
-    for (const flow of flows) {
-      flow.t += flow.speed;
-      if (flow.t >= 1) {
-        flow.a = flow.b; flow.b = nearestConnectedNode(flow.a); flow.t = 0;
-        flow.speed = rand(0.0015, 0.003); flow.size = rand(1.6, 2.4); flow.trail = rand(0.03, 0.06);
-      }
-      const A = nodes[flow.a], B = nodes[flow.b];
-      if (!A || !B) continue;
-      const dx = B.x - A.x, dy = B.y - A.y;
-      const key = edgeKey(flow.a, flow.b);
-      activeEdges.set(key, { A, B, strength: Math.max(activeEdges.get(key)?.strength || 0, 1 - flow.t * 0.4) });
-      const trailStart = Math.max(0, flow.t - flow.trail);
-      const x1 = A.x + dx * trailStart, y1 = A.y + dy * trailStart;
-      const x2 = A.x + dx * flow.t,     y2 = A.y + dy * flow.t;
-      const grad = ctx.createLinearGradient(x1, y1, x2, y2);
-      grad.addColorStop(0, 'rgba(29,29,31,0)');
-      grad.addColorStop(0.55, 'rgba(29,29,31,0.32)');
-      grad.addColorStop(1, 'rgba(29,29,31,0.92)');
-      ctx.strokeStyle = grad; ctx.lineWidth = flow.size * 1.1; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      ctx.beginPath();
-      ctx.fillStyle = 'rgba(29,29,31,0.92)';
-      ctx.shadowColor = 'rgba(29,29,31,0.10)'; ctx.shadowBlur = 6;
-      ctx.arc(x2, y2, flow.size, 0, Math.PI * 2); ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-  }
-
-  function drawActiveEdges() {
-    for (const { A, B, strength } of activeEdges.values()) {
-      ctx.strokeStyle = 'rgba(29,29,31,' + (0.08 + strength * 0.10).toFixed(3) + ')';
-      ctx.lineWidth = 1.1;
-      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
-    }
-  }
-
-  function drawNodes() {
-    for (const n of nodes) {
-      ctx.fillStyle = 'rgba(29,29,31,0.38)';
-      ctx.beginPath(); ctx.arc(n.x, n.y, 1.35, 0, Math.PI * 2); ctx.fill();
-    }
-  }
-
-  function render() {
-    ctx.clearRect(0, 0, w, h);
-    updateNodes(); drawBaseNetwork(); updateAndDrawFlows(); drawActiveEdges(); drawNodes();
-    requestAnimationFrame(render);
-  }
-
-  resize(); seedNodes(); seedFlows(); render();
-  window.addEventListener('resize', resize);
-})();
+<!-- V2 look: motion + 3D hero -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js" } }
 </script>
-
+<script type="module" src="/v3/main.js"></script>
 </body>
 </html>
